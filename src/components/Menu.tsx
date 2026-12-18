@@ -1,0 +1,4 @@
+import { useEffect, useRef } from 'react';
+import type { ReactNode } from 'react';
+import './Menu.css';
+export function Menu({items,onClose}:{items:{label:string;icon?:ReactNode;danger?:boolean;onSelect():void}[];onClose():void}){const ref=useRef<HTMLDivElement>(null);useEffect(()=>{const click=(e:PointerEvent)=>{if(!ref.current?.contains(e.target as Node))onClose()};const key=(e:KeyboardEvent)=>{if(e.key==='Escape')onClose()};document.addEventListener('pointerdown',click);document.addEventListener('keydown',key);return()=>{document.removeEventListener('pointerdown',click);document.removeEventListener('keydown',key)}},[onClose]);return <div className="menu" ref={ref} role="menu">{items.map(item=><button role="menuitem" className={`menu__item${item.danger?' menu__item--danger':''}`} key={item.label} onClick={()=>{item.onSelect();onClose()}}>{item.icon}{item.label}</button>)}</div>}

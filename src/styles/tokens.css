@@ -1,0 +1,26 @@
+:root {
+  --bg-base:#0E0F11; --bg-sidebar:#131416; --bg-surface:#18191C; --bg-elevated:#1F2024; --bg-hover:#25262B;
+  --border:rgba(255,255,255,.07); --border-strong:rgba(255,255,255,.12);
+  --text:#ECECEE; --text-2:#A1A1AA; --text-3:#8A8D96;
+  --accent:#E6532D; --accent-soft:#FF8A66; --accent-bg:rgba(230,83,45,.14); --focus:#FF8A66;
+  --on:#3FB97A; --off:#F07872; --loading:#E5A23B; --error:#F07872;
+  --on-bg:rgba(63,185,122,.12); --error-bg:rgba(240,120,114,.12); --loading-bg:rgba(229,162,59,.12);
+  --font: "Aspekta Variable","Segoe UI Variable","Segoe UI",system-ui,sans-serif;
+  --mono: "JetBrains Mono Variable","Cascadia Code",Consolas,monospace;
+  --r-chip:6px; --r-control:8px; --r-btn:10px; --r-popover:12px; --r-card:14px; --r-composer:20px; --r-bubble:18px;
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
+  --dur-fast:140ms; --dur-panel:200ms; --ease:cubic-bezier(.2,.8,.2,1);
+  --border-emphasis:rgba(255,255,255,.18);
+  --modal-backdrop:rgba(0,0,0,.55);
+  --shadow-panel:0 8px 24px rgba(0,0,0,.4);
+  --shadow-popover:0 8px 24px rgba(0,0,0,.45);
+  --window-close-bg:#C42B1C; --window-close-text:#fff;
+
+  /* Los modales cubren los menús y los controles de ventana. Los avisos van encima. */
+  --z-model-menu:3;
+  --z-tooltip:4;
+  --z-menu:30;
+  --z-window-controls:50;
+  --z-modal:100;
+  --z-toast:120;
+}

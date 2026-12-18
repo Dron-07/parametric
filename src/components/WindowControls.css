@@ -1,0 +1,30 @@
+.window-controls {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: var(--z-window-controls);
+  display: flex;
+  height: 40px;
+}
+
+.window-controls > button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+  transition: background 120ms;
+}
+
+.window-controls > button:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.window-controls > .window-controls__close:hover {
+  background: var(--window-close-bg);
+  color: var(--window-close-text);
+}

@@ -1,0 +1,12 @@
+import { useState } from 'react';
+import { MoreHorizontal, Pin, PinOff, Pencil, Trash2 } from 'lucide-react';
+import { elapsedDays } from '../lib/format';
+import type { ChatMeta } from '../lib/types';
+import { useStore } from '../state/store';
+import { Menu } from './Menu';
+import { StatusDot } from './StatusDot';
+import './ChatList.css';
+export function ChatList(){const {state,actions}=useStore();const [menu,setMenu]=useState<string|null>(null);const [editing,setEditing]=useState<string|null>(null);const [title,setTitle]=useState('');const today=new Date();today.setHours(0,0,0,0);const groups=[['Hoy',0,1],['Ayer',1,2],['Últimos 7 días',2,7],['Anteriores',7,Infinity]] as const;const row=(chat:ChatMeta)=><div key={chat.id} className={`chat-list__row${state.view==='chat'&&state.activeChat?.id===chat.id?' chat-list__row--active':''}`}>{state.streaming?.chatId===chat.id&&<StatusDot status="busy"/>}{editing===chat.id?<input autoFocus value={title} onChange={e=>setTitle(e.target.value)} onBlur={()=>setEditing(null)} onKeyDown={e=>{if(e.key==='Enter'){if(title.trim())void actions.renameChat(chat.id,title.trim());setEditing(null)}if(e.key==='Escape')setEditing(null)}}/>:<button className="chat-list__title" onClick={()=>void actions.openChat(chat.id)}>{chat.title}</button>}<div className="chat-list__menu"><button className="chat-list__more" aria-label={`Opciones de ${chat.title}`} onClick={()=>setMenu(menu===chat.id?null:chat.id)}><MoreHorizontal size={16} strokeWidth={1.75}/></button>{menu===chat.id&&<Menu onClose={()=>setMenu(null)} items={[{label:chat.pinned?'Desfijar':'Fijar',icon:chat.pinned?<PinOff size={16}/>:<Pin size={16}/>,onSelect:()=>void actions.togglePin(chat.id)},{label:'Renombrar',icon:<Pencil size={16}/>,onSelect:()=>{setTitle(chat.title);setEditing(chat.id)}},{label:'Eliminar',icon:<Trash2 size={16}/>,danger:true,onSelect:()=>{if(window.confirm('¿Eliminar este chat?'))void actions.deleteChat(chat.id)}}]}/>}</div></div>;const pinned=state.chats.filter(c=>c.pinned);return <div className="chat-list">{pinned.length>0&&<><div className="chat-list__label">Fijados</div>{pinned.map(row)}</>}<div className="chat-list__label">Recientes</div>{groups.map(([label,min,max])=>{const chats=state.chats.filter(c => {
+  const age = elapsedDays(new Date(c.updatedAt).setHours(0,0,0,0), today.getTime());
+  return !c.pinned && age >= min && age < max;
+ });return chats.length?<div key={label}><div className="chat-list__group">{label}</div>{chats.map(row)}</div>:null})}</div>}

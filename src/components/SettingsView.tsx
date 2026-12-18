@@ -1,0 +1,15 @@
+import { useEffect, useState } from "react";
+import { Eye, Trash2 } from "lucide-react";
+import { open } from "@tauri-apps/plugin-dialog";
+import { inTauri } from "../lib/appWindow";
+import type { Settings } from "../lib/types";
+import { useStore } from "../state/store";
+import "./SettingsView.css";
+export function SettingsView() {
+ const { state, actions } = useStore(); const [draft, setDraft] = useState<Settings | null>(state.settings); const [visible, setVisible] = useState(false);
+ useEffect(() => { if (state.settings) setDraft(state.settings); }, [state.settings]);
+ if (!draft) return <div className="settings-view">Cargando ajustes…</div>;
+ const addFolder = async () => { const folder = inTauri ? await open({ directory:true }) : window.prompt("Ruta de la carpeta"); if (typeof folder === "string" && folder) setDraft({ ...draft, modelDirs: [...draft.modelDirs, folder] }); };
+ const copy = () => { void navigator.clipboard.writeText(state.apiInfo?.mcpCommand ?? "").then(() => actions.toast("success","Copiado")); };
+ return <div className="settings-view"><h1>Ajustes</h1><div className="settings-view__sections"><section><h2>llama-server</h2><div className="settings-view__row"><input aria-label="Ruta de llama-server" value={draft.llamaServerPath} onChange={e => setDraft({...draft,llamaServerPath:e.target.value})}/><button onClick={() => { void actions.detectLlamaServer().then(path => path ? setDraft(current => current ? {...current,llamaServerPath:path} : current) : actions.toast("info","No encontrado")); }}>Detectar</button></div></section><section><h2>Carpetas de modelos</h2>{draft.modelDirs.map((path,i) => <div className="settings-view__row" key={path + i}><code>{path}</code><button aria-label={`Eliminar ${path}`} onClick={() => setDraft({...draft,modelDirs:draft.modelDirs.filter((_,index) => index !== i)})}><Trash2 size={16} strokeWidth={1.75}/></button></div>)}<button onClick={() => void addFolder()}>Añadir carpeta</button></section><section><h2>Puertos</h2><div className="settings-view__row"><label>Puerto base<input type="number" value={draft.basePort} onChange={e => setDraft({...draft,basePort:Number(e.target.value)})}/></label><label>Puerto API<input type="number" value={draft.apiPort} onChange={e => setDraft({...draft,apiPort:Number(e.target.value)})}/></label></div></section><section><h2>Conexión con Claude</h2><div className="settings-view__row"><code>{visible ? state.apiInfo?.token : "••••"}</code><button aria-label={visible ? "Ocultar token" : "Mostrar token"} onClick={() => setVisible(!visible)}><Eye size={16} strokeWidth={1.75}/></button><button onClick={() => void actions.regenerateApiToken()}>Regenerar</button></div><div className="settings-view__code"><code>{state.apiInfo?.mcpCommand}</code><button onClick={copy}>Copiar</button></div></section></div><footer className="settings-view__footer"><button onClick={() => { void actions.saveSettings(draft).then(() => actions.toast("success","Ajustes guardados")); }}>Guardar cambios</button></footer></div>;
+}

@@ -1,0 +1,55 @@
+.context-ring {
+  position: relative;
+  flex: none;
+}
+
+.context-ring__target {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--r-control);
+  cursor: default;
+}
+
+.context-ring__target:hover {
+  background: var(--bg-hover);
+}
+
+.context-ring__progress {
+  stroke: var(--on);
+  transition: stroke-dashoffset 300ms ease, stroke 300ms ease;
+}
+
+.context-ring__progress--warning {
+  stroke: var(--loading);
+}
+
+.context-ring__progress--critical {
+  stroke: var(--error);
+}
+
+.context-ring__tooltip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 6px);
+  z-index: var(--z-tooltip);
+  width: max-content;
+  max-width: min(280px, calc(100vw - 48px));
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.context-ring__target:hover + .context-ring__tooltip,
+.context-ring__target:focus + .context-ring__tooltip {
+  opacity: 1;
+}
+
+.context-ring__tokens {
+  color: var(--text-3);
+}
+
+.context-ring__warning {
+  color: var(--error);
+}

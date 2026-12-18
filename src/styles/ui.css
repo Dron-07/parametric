@@ -1,0 +1,33 @@
+.menu,
+.modal__panel,
+.search-modal__panel,
+.toasts__card,
+.model-menu__panel,
+.model-menu__tooltip,
+.context-ring__tooltip {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+}
+
+.menu,
+.modal__panel,
+.search-modal__panel {
+  box-shadow: var(--shadow-panel);
+}
+
+.modal,
+.search-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: var(--modal-backdrop);
+}
+
+.model-menu__tooltip,
+.context-ring__tooltip {
+  padding: var(--s2) 10px;
+  border-radius: var(--r-control);
+  color: var(--text);
+  font-size: 12px;
+  pointer-events: none;
+}

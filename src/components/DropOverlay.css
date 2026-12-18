@@ -1,0 +1,26 @@
+.drop-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.drop-overlay {
+  position: absolute;
+  inset: var(--s2);
+  z-index: var(--z-model-menu);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  border: 1px dashed var(--accent);
+  border-radius: var(--r-card);
+  background: color-mix(in srgb, var(--bg-base) 85%, transparent);
+  color: var(--accent-soft);
+  font-size: 13px;
+  pointer-events: none;
+  animation: drop-overlay-in 120ms ease both;
+}
+
+@keyframes drop-overlay-in { from { opacity: 0; } }

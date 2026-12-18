@@ -1,0 +1,1 @@
+.menu{position:absolute;right:0;top:100%;z-index:var(--z-menu);min-width:160px;padding:var(--s1);border-radius:var(--r-btn)}.menu__item{height:30px;width:100%;display:flex;align-items:center;gap:var(--s2);padding:0 var(--s2);border-radius:var(--r-chip);text-align:left}.menu__item:hover{background:var(--bg-hover)}.menu__item--danger{color:var(--error)}

@@ -1,0 +1,8 @@
+node_modules
+dist
+src-tauri/target
+mcp-server/node_modules
+mcp-server/dist
+
+# ajuste local de cada PC
+src-tauri/.cargo/config.toml
