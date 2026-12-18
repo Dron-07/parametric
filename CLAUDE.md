@@ -28,8 +28,8 @@ Si la compilación falla con `LNK1104` (ruta demasiado larga), crea `src-tauri/.
 ## Subir cambios
 
 1. `git pull` antes de empezar.
-2. Trabaja en una rama (`git switch -c nombre-del-cambio`), no directamente en `master`.
-3. Sube la rama y abre un pull request. No uses `git push --force` sobre `master`.
+2. Los colaboradores suben directamente a `master`, sin pull request ni pedir permiso.
+3. No uses `git push --force`: borraría cambios del otro.
 
 ## No cambiar sin hablarlo
 
